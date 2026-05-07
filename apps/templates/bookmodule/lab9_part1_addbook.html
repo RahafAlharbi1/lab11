@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+</head>
+<body>
+
+<h1>Add New Book</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Title:</label>
+    <input type="text" name="title">
+    <br><br>
+
+    <label>Price:</label>
+    <input type="number" step="any" name="price">
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" name="quantity">
+    <br><br>
+
+    <label>Pubdate:</label>
+    <input type="datetime-local" name="pubdate">
+    <br><br>
+
+    <label>Rating:</label>
+    <input type="number" name="rating">
+    <br><br>
+
+    <label>Publisher:</label>
+    <select name="publisher">
+        {% for publisher in publishers %}
+        <option value="{{ publisher.id }}">{{ publisher.name }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Add Book</button>
+</form>
+
+<br>
+
+<a href="/books/lab9_part1/listbooks">Back to Books List</a>
+
+</body>
+</html>
