@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Flower</title>
+</head>
+<body>
+
+<h1>Add Flower With Image</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Add Flower</button>
+</form>
+
+<br>
+
+<a href="/books/lab11_task3/listflowers">Back to Flowers List</a>
+
+</body>
+</html>

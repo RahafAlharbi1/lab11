@@ -3,11 +3,11 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
-from .models import Student
+from .models import Student , Student2
 from .models import Book
-from .models import Publisher
+from .models import Publisher , Flower
 from django.shortcuts import render, redirect
-from .forms import BookForm
+from .forms import BookForm , StudentForm , Student2Form , FlowerForm
 from .models import Book
 def index2(request, val1=0):
     return HttpResponse("value1 = " + str(val1))
@@ -286,3 +286,117 @@ def lab9_part2_deletebook(request, id):
     book = Book.objects.get(id=id)
     book.delete()
     return redirect('/books/lab9_part2/listbooks')
+
+
+
+def lab11_task1_liststudents(request):
+    students = Student.objects.all()
+    return render(request, 'bookmodule/lab11_task1_liststudents.html', {'students': students})
+
+def lab11_task1_addstudent(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task1/liststudents')
+    else:
+        form = StudentForm()
+
+    return render(request, 'bookmodule/lab11_task1_addstudent.html', {'form': form})
+
+
+def lab11_task1_editstudent(request, id):
+    student = Student.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task1/liststudents')
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request, 'bookmodule/lab11_task1_editstudent.html', {'form': form})
+
+
+def lab11_task1_deletestudent(request, id):
+    student = Student.objects.get(id=id)
+    student.delete()
+    return redirect('/books/lab11_task1/liststudents')
+
+def lab11_task2_liststudents(request):
+    students = Student2.objects.all()
+    return render(request, 'bookmodule/lab11_task2_liststudents.html', {'students': students})
+
+def lab11_task2_addstudent(request):
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task2/liststudents')
+    else:
+        form = Student2Form()
+
+    return render(request, 'bookmodule/lab11_task2_addstudent.html', {'form': form})
+
+
+def lab11_task2_editstudent(request, id):
+    student = Student2.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task2/liststudents')
+    else:
+        form = Student2Form(instance=student)
+
+    return render(request, 'bookmodule/lab11_task2_editstudent.html', {'form': form})
+
+
+def lab11_task2_deletestudent(request, id):
+    student = Student2.objects.get(id=id)
+    student.delete()
+    return redirect('/books/lab11_task2/liststudents')
+
+def lab11_task3_listflowers(request):
+    flowers = Flower.objects.all()
+    return render(request, 'bookmodule/lab11_task3_listflowers.html', {'flowers': flowers})
+
+
+def lab11_task3_addflower(request):
+    if request.method == 'POST':
+        form = FlowerForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task3/listflowers')
+    else:
+        form = FlowerForm()
+
+    return render(request, 'bookmodule/lab11_task3_addflower.html', {'form': form})
+
+
+def lab11_task3_editflower(request, id):
+    flower = Flower.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = FlowerForm(request.POST, request.FILES, instance=flower)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/books/lab11_task3/listflowers')
+    else:
+        form = FlowerForm(instance=flower)
+
+    return render(request, 'bookmodule/lab11_task3_editflower.html', {'form': form})
+
+
+def lab11_task3_deleteflower(request, id):
+    flower = Flower.objects.get(id=id)
+    flower.delete()
+    return redirect('/books/lab11_task3/listflowers')

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flowers List</title>
+</head>
+<body>
+
+<h1>Flowers List With Images</h1>
+
+<a href="/books/lab11_task3/addflower">Add Flower</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Color</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for flower in flowers %}
+    <tr>
+        <td>{{ flower.name }}</td>
+        <td>{{ flower.color }}</td>
+        <td>{{ flower.price }}</td>
+        <td>
+            {% if flower.image %}
+                <img src="{{ flower.image.url }}" width="120">
+            {% else %}
+                No image
+            {% endif %}
+        </td>
+        <td>
+            <a href="/books/lab11_task3/editflower/{{ flower.id }}">Edit</a>
+            |
+            <a href="/books/lab11_task3/deleteflower/{{ flower.id }}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No flowers found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

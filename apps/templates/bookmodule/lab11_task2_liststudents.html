@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List - Many to Many</title>
+</head>
+<body>
+
+<h1>Students List - Many to Many Addresses</h1>
+
+<a href="/books/lab11_task2/addstudent">Add Student</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Addresses</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>
+            {% for address in student.addresses.all %}
+                {{ address.city }}<br>
+            {% empty %}
+                No addresses
+            {% endfor %}
+        </td>
+        <td>
+            <a href="/books/lab11_task2/editstudent/{{ student.id }}">Edit</a>
+            |
+            <a href="/books/lab11_task2/deletestudent/{{ student.id }}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No students found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+</head>
+<body>
+
+<h1>Students List</h1>
+
+<a href="/books/lab11_task1/addstudent">Add Student</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>{{ student.address.city }}</td>
+        <td>
+            <a href="/books/lab11_task1/editstudent/{{ student.id }}">Edit</a>
+            |
+            <a href="/books/lab11_task1/deletestudent/{{ student.id }}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No students found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
